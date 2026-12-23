@@ -1,0 +1,212 @@
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-left: 3.1rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  left: 19px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue-500) 0%, var(--border-strong) 80%, transparent 100%);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: -3.1rem;
+  top: 1.35rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-strong);
+  color: var(--blue-600);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+[data-theme='dark'] .timeline__marker {
+  color: var(--blue-400);
+}
+
+.timeline__item.is-current .timeline__marker,
+.timeline__item:hover .timeline__marker {
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  border-color: var(--blue-400);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(30, 144, 255, 0.16);
+}
+
+.timeline__card {
+  padding: clamp(1.4rem, 2.8vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.timeline__item.is-current .timeline__card {
+  border-color: rgba(30, 144, 255, 0.36);
+}
+
+.timeline__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-md);
+}
+
+.timeline__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.timeline__role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.timeline__role {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeline__current-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(30, 144, 255, 0.12);
+  border: 1px solid rgba(30, 144, 255, 0.35);
+  color: var(--blue-600);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+[data-theme='dark'] .timeline__current-badge {
+  color: var(--blue-300);
+}
+
+.timeline__company {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  margin-top: 0.2rem;
+}
+
+[data-theme='dark'] .timeline__company {
+  color: var(--blue-400);
+}
+
+.timeline__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.timeline__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  margin-bottom: 1.25rem;
+}
+
+.timeline__list li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.65;
+}
+
+.timeline__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.68rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--blue-500);
+  transform: rotate(45deg);
+}
+
+.timeline__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.timeline__tag {
+  padding: 0.28rem 0.65rem;
+  border-radius: 7px;
+  background: var(--bg-chip);
+  color: var(--blue-600);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+[data-theme='dark'] .timeline__tag {
+  color: var(--blue-300);
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    padding-left: 2.3rem;
+  }
+
+  .timeline::before {
+    left: 13px;
+  }
+
+  .timeline__marker {
+    left: -2.3rem;
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  .timeline__meta {
+    align-items: flex-start;
+  }
+}

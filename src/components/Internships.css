@@ -1,0 +1,114 @@
+.internships__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.intern-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.8vw, 2.1rem);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.intern-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-md);
+}
+
+.intern-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.intern-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--bg-chip);
+  border: 1px solid rgba(30, 144, 255, 0.22);
+  color: var(--blue-600);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+[data-theme='dark'] .intern-card__icon {
+  color: var(--blue-400);
+}
+
+.intern-card__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.intern-card__role {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.intern-card__org {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--blue-600);
+  margin-bottom: 0.85rem;
+}
+
+[data-theme='dark'] .intern-card__org {
+  color: var(--blue-400);
+}
+
+.intern-card__desc {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin-bottom: 1.35rem;
+}
+
+.intern-card__tags {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.intern-card__tag {
+  padding: 0.3rem 0.65rem;
+  border-radius: 7px;
+  background: var(--bg-chip);
+  color: var(--blue-600);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 500;
+}
+
+[data-theme='dark'] .intern-card__tag {
+  color: var(--blue-300);
+}
+
+@media (max-width: 780px) {
+  .internships__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,122 @@
+.footer {
+  background: var(--navy-950);
+  color: var(--text-on-dark-muted);
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 5vw, 4rem) clamp(1.25rem, 3.5vw, 2.25rem);
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.footer__logo-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.footer__logo strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+
+.footer__logo span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--blue-300);
+}
+
+.footer__tagline {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  max-width: 390px;
+  color: #9cb4d1;
+}
+
+.footer__col h4 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.footer__col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer__col a,
+.footer__contact-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #a9c0dc;
+  transition: color var(--transition-fast);
+}
+
+.footer__col a:hover {
+  color: var(--blue-300);
+}
+
+.footer__contact-list svg {
+  color: var(--blue-400);
+  flex-shrink: 0;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(125, 211, 252, 0.12);
+  padding: 1.15rem 0;
+}
+
+.footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.83rem;
+  color: #8ba5c4;
+}
+
+.footer__stack {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--blue-300);
+}
+
+@media (max-width: 860px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 540px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+  }
+}
